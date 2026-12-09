@@ -293,4 +293,4 @@ so size it for the path and the query; `error.OutTooSmall` covers both.
   string than the one on the wire. Encode it as `%2B`.
 - **The signed-header order is asserted in debug builds.** `writeNames` and the
   builders sort for you; a caller that writes the names by hand gets an
-  assertion in Debug and a wrong field in ReleaseFast.
+  assertion in debug and a wrong field in fast mode.
