@@ -4,7 +4,7 @@ Working notes for AI coding agents in baskingspot/sigv4.
 
 ## What this is
 
-AWS Signature Version 4 request signing in Zig: the canonical request, the string to sign, and the HMAC-SHA256 signing key, with no I/O. It is incubating: unstable, with no promises about its API.
+AWS Signature Version 4 request signing in Zig: the canonical request, the string to sign, and the HMAC-SHA256 signing key, with no I/O. v0.1.0 is the first tag; the public API moves with semver.
 
 ## Environment
 
