@@ -8,12 +8,12 @@
 //! anyway.
 
 const std = @import("std");
-const assert = std.debug.assert;
-const mem = std.mem;
 const ascii = std.ascii;
-const testing = std.testing;
+const assert = std.debug.assert;
 const Io = std.Io;
 const Writer = Io.Writer;
+const mem = std.mem;
+const testing = std.testing;
 
 const encode = @import("encode.zig");
 
@@ -495,7 +495,7 @@ test "the method is upper case" {
         .headers = &headers,
         .payload_hash = empty_payload_hash,
     });
-    try testing.expect(mem.startsWith(u8, canonical, "GET\n"));
+    try testing.expectStringStartsWith(canonical, "GET\n");
 }
 
 test "a request without host is refused" {

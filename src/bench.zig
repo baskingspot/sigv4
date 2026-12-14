@@ -9,9 +9,8 @@
 
 const std = @import("std");
 
-const testingx = @import("testingx");
-
 const sigv4 = @import("sigv4");
+const testingx = @import("testingx");
 
 /// The suite root the generated bench main calls: every row in this file,
 /// registered by name so the report reads `BenchmarkCanonicalRequest` and not

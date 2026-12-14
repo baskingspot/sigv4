@@ -28,7 +28,6 @@
               config.devShells.docs
               config.devShells."zig-0-17"
             ];
-            packages = [ config.packages."ziglint-0-17" ];
           };
         };
     };

@@ -7,15 +7,15 @@
 //! form `20150830T123600Z`.
 
 const std = @import("std");
-const assert = std.debug.assert;
-const mem = std.mem;
+const ascii = std.ascii;
 const crypto = std.crypto;
-const Sha256 = crypto.hash.sha2.Sha256;
 const HmacSha256 = crypto.auth.hmac.sha2.HmacSha256;
+const Sha256 = crypto.hash.sha2.Sha256;
+const assert = std.debug.assert;
 const Io = std.Io;
 const Writer = Io.Writer;
+const mem = std.mem;
 const testing = std.testing;
-const ascii = std.ascii;
 
 const canonical = @import("canonical.zig");
 const encode = @import("encode.zig");

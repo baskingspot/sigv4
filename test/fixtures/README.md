@@ -31,7 +31,7 @@ request's payload line when there is no body to hash, which is how the
 presigned S3 case says `UNSIGNED-PAYLOAD`.
 
 No formatter opens these files. `just fmt` and `just lint` name `src`,
-`test/suite.zig`, `test/examples.zig`, and `build.zig` for `zig fmt`, so the
+`test/suite.zig`, `test/examples.zig`, and `build.zig` for `ziglint fmt`, so the
 fixture tree is never walked. `ziglint` reads `.zig` files only, `oxfmt` reads
 `README.md`, `AGENTS.md`, and `.github`, and `nix fmt` reads Nix files.
 

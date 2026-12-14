@@ -9,14 +9,12 @@
 //! and read no clock: the timestamp arrives as a string.
 
 pub const canonical = @import("canonical.zig");
-pub const signing = @import("signing.zig");
-
-/// The algorithm both signed artefacts name. SigV4a is another algorithm.
-pub const algorithm = signing.algorithm;
-
 /// The lowercase hex SHA-256 of an empty body. Every request with no body
 /// signs this string as its payload hash.
 pub const empty_payload_hash = canonical.empty_payload_hash;
+pub const signing = @import("signing.zig");
+/// The algorithm both signed artefacts name. SigV4a is another algorithm.
+pub const algorithm = signing.algorithm;
 
 test {
     _ = @import("encode.zig");

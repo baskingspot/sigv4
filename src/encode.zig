@@ -3,9 +3,9 @@
 //! query keeps a %XX that the wire already has, because it takes wire text.
 
 const std = @import("std");
-const testing = std.testing;
 const Io = std.Io;
 const Writer = Io.Writer;
+const testing = std.testing;
 
 const upper_hex = "0123456789ABCDEF";
 
