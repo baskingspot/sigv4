@@ -63,7 +63,7 @@ pub fn benchmarkCanonicalRequest(b: *testingx.B) !void {
 }
 
 pub fn benchmarkSigningKey(b: *testingx.B) !void {
-    const scope = try sigv4.signing.Scope.init(
+    const scope: sigv4.signing.Scope = try .init(
         credentials.timestamp,
         credentials.region,
         credentials.service,

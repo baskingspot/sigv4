@@ -252,7 +252,7 @@ pub fn presign(
         return error.InvalidExpires;
     }
     if (!canonical.validPayloadHash(request.payload_hash)) return error.InvalidPayloadHash;
-    const scope = try Scope.init(credentials.timestamp, credentials.region, credentials.service);
+    const scope: Scope = try .init(credentials.timestamp, credentials.region, credentials.service);
     if (!canonical.contains(request.headers, "host")) return error.MissingHost;
     try checkPresignedS3(request, credentials);
     for (request.query) |param| {
@@ -1014,7 +1014,7 @@ test "presign is the primitives in one row" {
     });
     var digest: [32]u8 = undefined;
     Sha256.hash(creq, &digest, .{});
-    const scope = try Scope.init(credentials.timestamp, credentials.region, credentials.service);
+    const scope: Scope = try .init(credentials.timestamp, credentials.region, credentials.service);
     var string_buffer: [512]u8 = undefined;
     const string_to_sign = try writeStringToSign(
         &string_buffer,
