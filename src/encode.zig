@@ -5,6 +5,7 @@
 const std = @import("std");
 const Io = std.Io;
 const Writer = Io.Writer;
+const math = std.math;
 const testing = std.testing;
 
 const upper_hex = "0123456789ABCDEF";
@@ -133,7 +134,7 @@ fn hexDigit(byte: u8) ?u8 {
 
 /// Compares the canonical forms of `a` and `b`, which is the order the
 /// canonical query string sorts in.
-pub fn order(a: []const u8, b: []const u8) std.math.Order {
+pub fn order(a: []const u8, b: []const u8) math.Order {
     var left: Canonical = .init(a);
     var right: Canonical = .init(b);
     while (true) {
@@ -194,21 +195,21 @@ test "a path segment escapes everything else, the escape included" {
 }
 
 test "a decoded byte and its escape compare equal" {
-    try testing.expectEqual(std.math.Order.eq, order("a b", "a%20b"));
-    try testing.expectEqual(std.math.Order.lt, order("%20", "a"));
-    try testing.expectEqual(std.math.Order.gt, order("a", "%20"));
+    try testing.expectEqual(math.Order.eq, order("a b", "a%20b"));
+    try testing.expectEqual(math.Order.lt, order("%20", "a"));
+    try testing.expectEqual(math.Order.gt, order("a", "%20"));
 }
 
 test "order reads canonical bytes, not raw ones" {
     // A raw '.' (0x2e) sorts before a raw '/' (0x2f), but '/' encodes to
     // '%2F', and '%' (0x25) sorts before '.'.
-    try testing.expectEqual(std.math.Order.lt, order("/", "."));
-    try testing.expectEqual(std.math.Order.gt, order(".", "/"));
+    try testing.expectEqual(math.Order.lt, order("/", "."));
+    try testing.expectEqual(math.Order.gt, order(".", "/"));
 }
 
 test "an escape and the byte it names compare equal" {
-    try testing.expectEqual(std.math.Order.eq, order("%2f", "%2F"));
-    try testing.expectEqual(std.math.Order.eq, order("%7e", "~"));
-    try testing.expectEqual(std.math.Order.eq, order("%41", "A"));
-    try testing.expectEqual(std.math.Order.eq, order("%25", "%"));
+    try testing.expectEqual(math.Order.eq, order("%2f", "%2F"));
+    try testing.expectEqual(math.Order.eq, order("%7e", "~"));
+    try testing.expectEqual(math.Order.eq, order("%41", "A"));
+    try testing.expectEqual(math.Order.eq, order("%25", "%"));
 }

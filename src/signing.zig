@@ -12,6 +12,7 @@ const crypto = std.crypto;
 const HmacSha256 = crypto.auth.hmac.sha2.HmacSha256;
 const Sha256 = crypto.hash.sha2.Sha256;
 const assert = std.debug.assert;
+const fmt = std.fmt;
 const Io = std.Io;
 const Writer = Io.Writer;
 const mem = std.mem;
@@ -308,7 +309,7 @@ pub fn presign(
     // The fields replace the URI in the buffer, which has been hashed.
     const separator: []const u8 = if (request.query.len == 0) "" else "&";
     writePresignedFields(&w, fields, separator) catch return error.OutTooSmall;
-    const hex = std.fmt.bytesToHex(mac, .lower);
+    const hex = fmt.bytesToHex(mac, .lower);
     w.writeAll("&X-Amz-Signature=") catch return error.OutTooSmall;
     w.writeAll(&hex) catch return error.OutTooSmall;
     return w.buffered();
@@ -330,7 +331,7 @@ fn writeStringToSignTo(
     scope: Scope,
     canonical_request_hash: [32]u8,
 ) Writer.Error!void {
-    const hex: [64]u8 = std.fmt.bytesToHex(canonical_request_hash, .lower);
+    const hex: [64]u8 = fmt.bytesToHex(canonical_request_hash, .lower);
     try w.writeAll(algorithm);
     try w.writeByte('\n');
     try w.writeAll(timestamp);
@@ -358,7 +359,7 @@ fn writeField(
     try w.writeAll(", SignedHeaders=");
     try canonical.writeNamesInto(w, headers, extra);
     try w.writeAll(", Signature=");
-    const hex: [64]u8 = std.fmt.bytesToHex(mac, .lower);
+    const hex: [64]u8 = fmt.bytesToHex(mac, .lower);
     try w.writeAll(&hex);
 }
 
@@ -652,7 +653,7 @@ test "the signing key is the documented chain" {
     const key = signingKey("wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY", scope);
     try testing.expectEqualStrings(
         "c4afb1cc5771d871763a393e44b703571b55cc28424d1a5e86da6ed3c154a4b9",
-        &std.fmt.bytesToHex(key, .lower),
+        &fmt.bytesToHex(key, .lower),
     );
 }
 
@@ -666,7 +667,7 @@ test "a secret longer than one hash block still signs" {
     const scope: Scope = try .init("20150830T123600Z", "us-east-1", "iam");
     try testing.expectEqualStrings(
         "ebb29ad5a9a9c048c0c40f2b16feabaa95d61580e1211918763b6710d9245b01",
-        &std.fmt.bytesToHex(signingKey(long, scope), .lower),
+        &fmt.bytesToHex(signingKey(long, scope), .lower),
     );
 }
 
@@ -714,7 +715,7 @@ test "the convenience equals the hand-composed field" {
         credentials.access_key,
         try writeScope(&scope_text, scope),
         signed,
-        &std.fmt.bytesToHex(mac, .lower),
+        &fmt.bytesToHex(mac, .lower),
     });
 
     // The whole convenience is the four primitives in a row, with no path of
@@ -1023,7 +1024,7 @@ test "presign is the primitives in one row" {
         digest,
     );
     const key = signingKey(credentials.secret_key, scope);
-    const hex = std.fmt.bytesToHex(signature(key, string_to_sign), .lower);
+    const hex = fmt.bytesToHex(signature(key, string_to_sign), .lower);
 
     var expected: [1024]u8 = undefined;
     var w: Writer = .fixed(&expected);
